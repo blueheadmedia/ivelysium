@@ -72,26 +72,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
-// ===== CONTACT FORM =====
-const form = document.getElementById('contactForm');
+// ===== CONTACT FORM — handled by Formspree =====
+// Form submits natively to https://formspree.io/f/xwvjkodn
+// No JS interception needed; Formspree redirects on success.
 
-form.addEventListener('submit', function(e) {
-  e.preventDefault();
-
-  const btn = form.querySelector('button[type="submit"]');
-  btn.textContent = 'Sending…';
-  btn.disabled = true;
-
-  // Simulate submission (replace with actual endpoint)
-  setTimeout(() => {
-    form.innerHTML = `
-      <div class="form-success visible">
-        <h3>Message Received.</h3>
-        <p>Thank you for reaching out. A member of the IV Elysium team will be in touch shortly.</p>
-      </div>
-    `;
-  }, 1200);
-});
 
 // ===== SUBTLE HERO PARALLAX =====
 window.addEventListener('scroll', () => {
